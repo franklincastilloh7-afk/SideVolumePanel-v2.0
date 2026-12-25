@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ListPreference
+        android:key="anim_style"
+        android:defaultValue="slide"
+        android:entries="@array/anim_entries"
+        android:entryValues="@array/anim_values"
+        android:title="@string/pref_anim_style"
+        app:iconSpaceReserved="false"
+        app:useSimpleSummaryProvider="true" />
+
+    <SeekBarPreference
+        android:key="anim_speed"
+        android:defaultValue="100"
+        android:max="200"
+        android:summary="@string/pref_anim_speed_summary"
+        android:title="@string/pref_anim_speed"
+        app:iconSpaceReserved="false"
+        app:min="50"
+        app:showSeekBarValue="true" />
+
+    <SwitchPreferenceCompat
+        android:key="anim_smooth"
+        android:defaultValue="true"
+        android:summary="@string/pref_anim_smooth_summary"
+        android:title="@string/pref_anim_smooth"
+        app:iconSpaceReserved="false" />
+
+    <SwitchPreferenceCompat
+        android:key="anim_pulse"
+        android:defaultValue="true"
+        android:summary="@string/pref_anim_pulse_summary"
+        android:title="@string/pref_anim_pulse"
+        app:iconSpaceReserved="false" />
+</PreferenceScreen>

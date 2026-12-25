@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ListPreference
+        android:key="theme"
+        android:defaultValue="light"
+        android:entries="@array/theme_entries"
+        android:entryValues="@array/theme_values"
+        android:title="@string/pref_theme"
+        app:iconSpaceReserved="false"
+        app:useSimpleSummaryProvider="true" />
+
+    <PreferenceCategory
+        android:title="@string/pref_custom_colors"
+        app:iconSpaceReserved="false">
+
+        <com.example.sidevolume.ColorPreference
+            android:key="color_surface"
+            android:summary="@string/pref_color_hint"
+            android:title="@string/pref_color_surface"
+            app:iconSpaceReserved="false" />
+
+        <com.example.sidevolume.ColorPreference
+            android:key="color_track"
+            android:summary="@string/pref_color_hint"
+            android:title="@string/pref_color_track"
+            app:iconSpaceReserved="false" />
+
+        <com.example.sidevolume.ColorPreference
+            android:key="color_accent"
+            android:summary="@string/pref_color_hint"
+            android:title="@string/pref_color_accent"
+            app:iconSpaceReserved="false" />
+
+        <com.example.sidevolume.ColorPreference
+            android:key="color_icon"
+            android:summary="@string/pref_color_hint"
+            android:title="@string/pref_color_icon"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/pref_shape"
+        app:iconSpaceReserved="false">
+
+        <SeekBarPreference
+            android:key="panel_opacity"
+            android:defaultValue="100"
+            android:max="100"
+            android:title="@string/pref_opacity"
+            app:iconSpaceReserved="false"
+            app:min="30"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <SeekBarPreference
+            android:key="corner_radius"
+            android:defaultValue="28"
+            android:max="40"
+            android:title="@string/pref_corner"
+            app:iconSpaceReserved="false"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <SwitchPreferenceCompat
+            android:key="show_percent"
+            android:defaultValue="false"
+            android:summary="@string/pref_show_percent_summary"
+            android:title="@string/pref_show_percent"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            android:key="blur_background"
+            android:defaultValue="true"
+            android:summary="@string/pref_blur_summary"
+            android:title="@string/pref_blur"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+</PreferenceScreen>

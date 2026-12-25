@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <Preference
+        android:key="backup_export"
+        android:summary="@string/pref_export_summary"
+        android:title="@string/pref_export"
+        app:iconSpaceReserved="false" />
+
+    <Preference
+        android:key="backup_import"
+        android:summary="@string/pref_import_summary"
+        android:title="@string/pref_import"
+        app:iconSpaceReserved="false" />
+
+    <Preference
+        android:key="backup_reset"
+        android:summary="@string/pref_reset_summary"
+        android:title="@string/pref_reset"
+        app:iconSpaceReserved="false" />
+</PreferenceScreen>
