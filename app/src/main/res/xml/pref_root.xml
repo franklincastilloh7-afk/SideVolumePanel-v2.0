@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <SwitchPreferenceCompat
+        android:key="panel_enabled"
+        android:defaultValue="true"
+        android:summary="@string/pref_enabled_summary"
+        android:title="@string/pref_enabled"
+        app:iconSpaceReserved="false" />
+
+    <PreferenceCategory
+        android:title="@string/pref_group_customize"
+        app:iconSpaceReserved="false">
+
+        <Preference
+            android:key="cat_appearance"
+            android:summary="@string/pref_cat_appearance_summary"
+            android:title="@string/pref_cat_appearance"
+            app:fragment="com.example.sidevolume.AppearanceFragment"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="cat_layout"
+            android:summary="@string/pref_cat_layout_summary"
+            android:title="@string/pref_cat_layout"
+            app:fragment="com.example.sidevolume.LayoutFragment"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="cat_icons"
+            android:summary="@string/pref_cat_icons_summary"
+            android:title="@string/pref_cat_icons"
+            app:fragment="com.example.sidevolume.IconsFragment"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="cat_animations"
+            android:summary="@string/pref_cat_animations_summary"
+            android:title="@string/pref_cat_animations"
+            app:fragment="com.example.sidevolume.AnimationsFragment"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/pref_group_behavior"
+        app:iconSpaceReserved="false">
+
+        <Preference
+            android:key="cat_behavior"
+            android:summary="@string/pref_cat_behavior_summary"
+            android:title="@string/pref_cat_behavior"
+            app:fragment="com.example.sidevolume.BehaviorFragment"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="cat_backup"
+            android:summary="@string/pref_cat_backup_summary"
+            android:title="@string/pref_cat_backup"
+            app:fragment="com.example.sidevolume.BackupFragment"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+</PreferenceScreen>
