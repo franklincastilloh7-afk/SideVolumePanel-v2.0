@@ -74,12 +74,13 @@ class ColorPickerDialog(
                     try {
                         val c = Color.parseColor(s.toString().trim())
                         Color.colorToHSV(c, hsv)
-                        alpha = Color.alpha(c)
+                        val newAlpha = Color.alpha(c)
+                        alpha = newAlpha
                         updating = true
                         sbHue.progress = hsv[0].toInt()
                         sbSat.progress = (hsv[1] * 100).toInt()
                         sbVal.progress = (hsv[2] * 100).toInt()
-                        sbAlpha.progress = alpha
+                        sbAlpha.progress = newAlpha
                         updating = false
                         sync(false)
                     } catch (e: IllegalArgumentException) {
