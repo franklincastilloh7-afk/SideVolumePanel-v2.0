@@ -1,0 +1,87 @@
+
+name: Build APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Instalar Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SDKMANAGER="$(find "${ANDROID_HOME}/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
+
+          if [ -z "$SDKMANAGER" ]; then
+            echo "No se encontró sdkmanager."
+            exit 1
+          fi
+
+          set +o pipefail
+          "${SDKMANAGER}" --licenses </dev/null || true
+          set -o pipefail
+
+          "${SDKMANAGER}" --install \
+            "platform-tools" \
+            "platforms;android-34" \
+            "build-tools;34.0.0"
+
+      - name: Detectar proyecto Android
+        id: project
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SETTINGS_FILE="$(find . -type f \( -name settings.gradle -o -name settings.gradle.kts \) -not -path '*/.gradle/*' -print -quit)"
+
+          if [ -z "$SETTINGS_FILE" ]; then
+            echo "No se encontró settings.gradle."
+            exit 1
+          fi
+
+          PROJECT_DIR="$(dirname "$SETTINGS_FILE")"
+
+          if [ ! -f "$PROJECT_DIR/app/build.gradle" ] && [ ! -f "$PROJECT_DIR/app/build.gradle.kts" ]; then
+            echo "No se encontró el módulo app."
+            find "$PROJECT_DIR" -maxdepth 3 -type f -print
+            exit 1
+          fi
+
+          echo "Proyecto encontrado: $PROJECT_DIR"
+          echo "project_dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Mostrar módulos del proyecto
+        run: |
+          gradle -p "${{ steps.project.outputs.project_dir }}" projects
+
+      - name: Compilar APK debug
+        run: |
+          gradle -p "${{ steps.project.outputs.project_dir }}" :app:assembleDebug --stacktrace
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SideVolumePanel-debug
+          path: ${{ steps.project.outputs.project_dir }}/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
