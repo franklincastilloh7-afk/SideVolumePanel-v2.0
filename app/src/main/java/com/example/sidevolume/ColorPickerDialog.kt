@@ -77,9 +77,9 @@ class ColorPickerDialog(
                         val newAlpha = Color.alpha(c)
                         alpha = newAlpha
                         updating = true
-                        sbHue.progress = hsv[0].toInt()
-                        sbSat.progress = (hsv[1] * 100).toInt()
-                        sbVal.progress = (hsv[2] * 100).toInt()
+                        sbHue.progress = hsv[0].toFloat()
+                        sbSat.progress = (hsv[1] * 100).toFloat()
+                        sbVal.progress = (hsv[2] * 100).toFloat()
                         sbAlpha.progress = newAlpha
                         updating = false
                         sync(false)
